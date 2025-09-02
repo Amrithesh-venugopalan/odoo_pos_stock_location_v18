@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Product form view extension -->
+        <record id="product_product_form_view_stock_location" model="ir.ui.view">
+            <field name="name">product.product.form.stock.location</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_normal_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Stock Locations" name="stock_locations">
+                        <group>
+                            <group string="Stock Location Information">
+                                <field name="stock_location_id"/>
+                                <field name="secondary_location_id"/>
+                                <field name="location_barcode"/>
+                                <field name="is_location_restricted"/>
+                            </group>
+                            <group string="Stock Quantities">
+                                <field name="min_stock_qty"/>
+                                <field name="max_stock_qty"/>
+                            </group>
+                        </group>
+                        <group string="Notes">
+                            <field name="stock_location_notes" nolabel="1"/>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Product template form view extension -->
+        <record id="product_template_form_view_stock_location" model="ir.ui.view">
+            <field name="name">product.template.form.stock.location</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Stock Locations" name="stock_locations">
+                        <group>
+                            <group string="Stock Location Information">
+                                <field name="stock_location_id"/>
+                                <field name="secondary_location_id"/>
+                                <field name="location_barcode"/>
+                                <field name="is_location_restricted"/>
+                            </group>
+                            <group string="Stock Quantities">
+                                <field name="min_stock_qty"/>
+                                <field name="max_stock_qty"/>
+                            </group>
+                        </group>
+                        <group string="Notes">
+                            <field name="stock_location_notes" nolabel="1"/>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Product tree view extension -->
+        <record id="product_product_tree_view_stock_location" model="ir.ui.view">
+            <field name="name">product.product.tree.stock.location</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_product_tree_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='default_code']" position="after">
+                    <field name="stock_location_id" optional="hide"/>
+                    <field name="location_barcode" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>
